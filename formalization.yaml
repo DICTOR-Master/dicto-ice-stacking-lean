@@ -1,0 +1,149 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4
+version: "v0.4"
+
+project:
+  name: "Ice stackings: on the bond graph of any stacking, the keep-and-swap labellings are exactly the words in h and c"
+  description: >-
+    Label every atom of the bond graph of an ice stacking by an ordered pair
+    of letters h/c. On the bond graph of any stacking (sites of the
+    triangular lattice, each upper atom bonded to the three nearest lower
+    sites of the next layer, which lies one position forward or back), the
+    labellings in which the two atoms of every vertical bond share their
+    first letter (keep) and the two atoms of every sideways bond carry
+    swapped pairs (swap) are exactly those given by a word x in h and c:
+    upper atoms of layer i labelled (x i, x (i+1)), lower atoms
+    (x i, x (i-1)); the word is unique. Every word is the letter word of
+    exactly one stacking (positions in ZMod 3) with any two different first
+    positions. Neither rule alone forces a word, and neither property of the
+    graph used (connected layers, a bond down from every lower atom) can be
+    dropped. On an abstract slanted hexagon the key's marks fit, over the
+    twelve matchings, exactly the pairs of cell types (x, y), (y, x). This
+    formalises Theorem 4 of DICTO's paper #131 and an abstract form of its
+    Proposition 4(a).
+  authors:
+    - "DICTO"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "DICTO"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C78", "82D25"]
+
+sources:
+  - title: "Four Cells Build Every Ice Stacking (paper #131, Version 1, 8 December 2026; Theorem 4)"
+    authors:
+      - "DICTO"
+    id: "doi:10.5281/zenodo.24962889"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.24962889"
+    relationship: "formalizes"
+    note: >-
+      Theorem 4 (keep and swap on the bond graph) is formalised on the
+      combinatorial bond graph of every stacking (Section 5), with the
+      correspondence between words and stackings; Proposition 4(a) in an
+      abstract form (the mark pattern on a hexagon with its twelve
+      matchings). Not formalised: the four oxygen cells (Theorem 1), the
+      similarity with the three-heptahedra solid (Theorem 2), the exact cell
+      and hexagon geometry behind Proposition 4, the heptahedron counts
+      (Proposition 5). Open in the paper: whether every face-to-face assembly
+      of the keyed cells has a layered bond graph.
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "participated"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalised: keep_swap_iff_word (on the bond graph of any stacking,
+    keep-and-swap labellings are exactly the word labellings, with a unique
+    word), labelling_is_word and word_is_labelling (the abstract lemma and its
+    converse), bond_cover and bond_connected, stacking_of_word (every word is
+    the letter word of exactly one stacking with given first positions),
+    letter_eq_dir_change, the controls keep_alone_not_enough,
+    swap_alone_not_enough, needs_hconn, needs_hcov, and key_fits_iff (abstract
+    hexagon). Not formalised: the geometry of the ice cells and of the key,
+    the counts, and the open rigidity question.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus (Anthropic)"]
+      framework: "Claude Code (Opus)"
+      tool_setup: >-
+        A Claude Code agent wrote the Lean statements and proofs in a terminal
+        session, compiling with Lake against Mathlib v4.35.0-rc2 on a Linux
+        workstation; plain Mathlib tactics.
+      cost:
+        wall_time: "7-8 December 2026"
+        spend_usd: "subscription-based"
+        hardware: "local Linux workstation"
+      prompting_notes: >-
+        DICTO set the project and its questions; the agent stated Theorem 4 of
+        the paper on the bond graph of every stacking, the word-stacking
+        correspondence and the key's finite form, proved them, and added the
+        necessity controls; an independent AI referee report of 8 December
+        2026 asked for the concrete graph and the controls.
+  spend_usd: "subscription-based"
+  notes: >-
+    DICTO directed the work; the Lean statements and proofs were written by
+    the agent. Checked by a clean Lake build, #print axioms (only propext,
+    Classical.choice and Quot.sound) and the toolchain's lake comparator with three kernels. No independent
+    human line-by-line audit of the Lean code has been made.
+
+fidelity:
+  divergences: >-
+    (1) The bond graph is the combinatorial one: sites of the triangular
+    lattice in coordinates Z x Z, each upper atom bonded to the three nearest
+    lower sites of the next layer; that it is the bond graph of the real
+    crystal is not derived from coordinates. (2) The letters h and c are the
+    two values of Bool (letter: true = h). (3) Positions A, B, C are ZMod 3;
+    the direction of a step is forward (+1) or back (-1). (4) key_fits_iff
+    uses an abstract hexagon: the cyclic order of the marked corners and the
+    twelve matchings (rotations and reflections) are a modelling assumption.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The statement file was compared with #131 (correspondence table in
+    README.md). An independent AI referee report (8 December 2026) was
+    addressed. Controls proved in the entry: keep_alone_not_enough,
+    swap_alone_not_enough, needs_hconn, needs_hcov. Copies of the entry with
+    a changed statement in Challenge.lean are rejected by the comparator,
+    and the original proofs fail on changed statements. The paper has not
+    had human peer review.
+
+alignment:
+  namespace: "DictoIce"
+  statements:
+    - source: "#131 Theorem 4 on the bond graph of a stacking"
+      lean: "DictoIce.keep_swap_iff_word"
+      module: "Challenge"
+      status: "proved"
+      note: "With bond_cover, bond_connected, labelling_is_word, word_is_labelling."
+    - source: "#131 Theorem 4, every word is the letter word of a stacking"
+      lean: "DictoIce.stacking_of_word"
+      module: "Challenge"
+      status: "proved"
+      note: "With letter_eq_dir_change."
+    - source: "#131 Theorem 4, controls"
+      lean: "DictoIce.keep_alone_not_enough"
+      module: "Challenge"
+      status: "proved"
+      note: "With swap_alone_not_enough, needs_hconn, needs_hcov."
+    - source: "#131 Proposition 4(a), abstract form"
+      lean: "DictoIce.key_fits_iff"
+      module: "Challenge"
+      status: "proved"
+      note: "Abstract hexagon; the geometry is a modelling assumption."
+
+acknowledgements: >-
+  Mathlib and the Lean FRO toolchain; the Palomar template. The h/c notation
+  is Jagodzinski's (1949); the numerical symbols are Zhdanov's (1945) and
+  Ramsdell's (1947).

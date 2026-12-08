@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DictoIce.labelling_is_word",
+    "DictoIce.word_is_labelling",
+    "DictoIce.bond_cover",
+    "DictoIce.bond_connected",
+    "DictoIce.keep_swap_iff_word",
+    "DictoIce.stacking_of_word",
+    "DictoIce.letter_eq_dir_change",
+    "DictoIce.keep_alone_not_enough",
+    "DictoIce.swap_alone_not_enough",
+    "DictoIce.needs_hconn",
+    "DictoIce.needs_hcov",
+    "DictoIce.key_fits_iff"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
